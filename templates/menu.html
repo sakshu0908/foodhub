@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Maharashtrachi Chav - Menu</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:linear-gradient(to right,#fff3e0,#ffe0b2);
+            margin:0;
+            padding:20px;
+        }
+
+        h2{
+            text-align:center;
+            color:#e65100;
+            font-size:32px;
+        }
+
+        h3.section{
+            text-align:center;
+            color:#bf360c;
+            margin-top:40px;
+        }
+
+        /* GRID */
+        .menu-container{
+            display:grid;
+            grid-template-columns: repeat(3,1fr);
+            gap:25px;
+            max-width:1000px;
+            margin:auto;
+        }
+
+        /* CARD */
+        .food-card{
+            background:white;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.2);
+            padding:15px;
+            text-align:center;
+            transition:0.3s;
+        }
+
+        .food-card:hover{
+            transform:scale(1.05);
+        }
+
+        .food-card img{
+            width:100%;
+            height:180px;
+            object-fit:cover;
+            border-radius:10px;
+        }
+
+        input{
+            width:60px;
+            padding:6px;
+            margin-top:10px;
+        }
+
+        button{
+            display:block;
+            margin:40px auto;
+            padding:14px 35px;
+            font-size:18px;
+            border:none;
+            border-radius:25px;
+            background:#ff6f00;
+            color:white;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#e65100;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h2>🍛 Maharashtrachi Chav - Menu</h2>
+
+<form action="{{ url_for('menu') }}" method="post">
+
+<!-- SPECIAL ITEMS -->
+<h3 class="section">⭐ Special Items</h3>
+
+<div class="menu-container">
+
+    <div class="food-card">
+        <img src="https://madhurasrecipe.com/wp-content/uploads/2023/03/Patawarachi-Puranpoli-Featured.jpg" width="250" height="180">
+        <h3>Puran Poli ₹100</h3>
+        <input type="number" name="puranpoli" value="0">
+    </div>
+
+    <div class="food-card">
+        <img src="https://c.ndtvimg.com/2025-05/qdcp3aj4_food_625x300_30_May_25.jpg?im=FitAndFill,algorithm=dnn,width=620,height=350?im=FaceCrop,algorithm=dnn,width=1200,height=886" width="250" height="180">
+        <h3>Misal Pav ₹80</h3>
+        <input type="number" name="misalpav" value="0">
+    </div>
+
+</div>
+
+
+<!-- SPECIAL SWEETS -->
+<h3 class="section">🍬 Special Sweets</h3>
+
+<div class="menu-container">
+
+    <div class="food-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg9PS03Jc27QSiYBLV7hkRUUHcfIVvPzPMsg&s" width="250" height="180">
+        <h3>Modak ₹90</h3>
+        <input type="number" name="modak" value="0">
+    </div>
+
+    <div class="food-card">
+        <img src="https://ministryofcurry.com/wp-content/uploads/2022/09/Shrikhand-17.jpg" width="250" height="180">
+        <h3>Shrikhand ₹110</h3>
+        <input type="number" name="shrikhand" value="0">
+    </div>
+
+</div>
+
+<button type="submit">Place Order</button>
+
+</form>
+
+</body>
+</html>

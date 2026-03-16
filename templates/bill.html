@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Bill - Maharashtrachi Chav</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:linear-gradient(to right,#fff3e0,#ffe0b2);
+            margin:0;
+            padding:30px;
+        }
+        .bill-container{
+            max-width:600px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.2);
+        }
+        h2{
+            text-align:center;
+            color:#e65100;
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+            background:#fff8e1;
+            border-radius:10px;
+            overflow:hidden;
+        }
+        th,td{
+            padding:12px;
+            border-bottom:1px solid #e0c097;
+            text-align:center;
+        }
+        th{
+            background:#6d4c41;
+            color:white;
+        }
+        tr:hover{
+            background:#ffe9cc;
+        }
+        .total{
+            font-size:20px;
+            font-weight:bold;
+            color:#bf360c;
+            text-align:center;
+            margin-top:20px;
+        }
+        .btn{
+            padding:12px 25px;
+            border:none;
+            border-radius:25px;
+            color:white;
+            cursor:pointer;
+            margin:10px;
+            font-size:16px;
+        }
+        .edit{ background:#ff9800; }
+        .delete{ background:#e53935; }
+        .home{ background:#43a047; }
+        .pay{ background:#1e88e5; }
+        .btn:hover{ opacity:0.85; }
+        .center{ text-align:center; margin-top:25px; }
+        .thankyou{
+            text-align:center;
+            margin-top:25px;
+            font-size:18px;
+            color:#5d4037;
+            background:#fff3cd;
+            padding:15px;
+            border-radius:10px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bill-container">
+    <h2>🧾 Maharashtrachi Chav - Order Bill</h2>
+
+    <table>
+        <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+        </tr>
+
+        {% if order['puranpoli'] > 0 %}
+        <tr>
+            <td>Puran Poli</td>
+            <td>{{ order['puranpoli'] }}</td>
+        </tr>
+        {% endif %}
+
+        {% if order['misalpav'] > 0 %}
+        <tr>
+            <td>Misal Pav</td>
+            <td>{{ order['misalpav'] }}</td>
+        </tr>
+        {% endif %}
+
+        {% if order['shrikhand'] > 0 %}
+        <tr>
+            <td>Shrikhand</td>
+            <td>{{ order['shrikhand'] }}</td>
+        </tr>
+        {% endif %}
+
+        {% if order['modak'] > 0 %}
+        <tr>
+            <td>Modak</td>
+            <td>{{ order['modak'] }}</td>
+        </tr>
+        {% endif %}
+    </table>
+
+    <p class="total">
+        Total Amount: ₹ {{ order['total'] }}
+    </p>
+
+    <div class="center">
+        <!-- Edit, Delete, Home Buttons -->
+        <a href="/edit/{{ order['id'] }}"><button class="btn edit">Edit Order</button></a>
+        <a href="/delete/{{ order['id'] }}"><button class="btn delete">Cancel Order</button></a>
+        <a href="/"><button class="btn home">Home</button></a>
+
+        <!-- Payment Option -->
+        <form action="/pay/{{ order['id'] }}" method="POST" style="display:inline;">
+            <select name="payment_method" required 
+                    style="padding:10px; border-radius:10px; font-size:16px; margin-right:10px;">
+                <option value="">Select Payment Method</option>
+                <option value="upi">UPI (Google Pay / PhonePe)</option>
+                <option value="cash">Cash Payment</option>
+            </select>
+            <button type="submit" class="btn pay">Pay Now</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

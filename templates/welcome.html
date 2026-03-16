@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>महाराष्ट्राची चव</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background-image: url('https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/v1670407146/a37c85d7729cc5875fb11f70c935cd98.jpg'); /* make sure food.jpg is in the same folder */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Overlay for readability */
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.5); /* semi-transparent dark layer */
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: orange; /* Heading color changed to orange */
+        }
+
+        p {
+            font-size: 24px;
+            margin-bottom: 40px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            border: none;
+            border-radius: 25px;
+            background-color: #ff4d4d;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #e60000;
+        }
+
+        a {
+            text-decoration: none; /* remove underline from link */
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <h1>WELCOME TO OUR FOOD CAFE</h1>
+        <p>Delicious food just one click away!</p>
+        <!-- Button wrapped in link -->
+        <a href="{{ url_for('login') }}">
+            <button>Order Now</button>
+        </a>
+    </div>
+</body>
+</html>

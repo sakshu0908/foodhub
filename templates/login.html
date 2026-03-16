@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Foodies Hub</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+
+            /* Full-page background image */
+            background-image: url('https://c.ndtvimg.com/2023-01/10tla54o_pav-bhaji_625x300_13_January_23.jpg?im=FeatureCrop,algorithm=dnn,width=1200,height=675');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Overlay form container */
+        .form-container {
+            background-color: rgba(0, 0, 0, 0.6); /* semi-transparent dark overlay */
+            padding: 40px;
+            border-radius: 15px;
+            color: white;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+
+        /* Styled input fields */
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            border-radius: 5px;
+            border: 1px solid white;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        /* Fix for dropdown select */
+        select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            border-radius: 5px;
+            border: 1px solid white;
+            background-color: rgba(0, 0, 0, 0.6); /* darker background for options */
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        /* Placeholder color white */
+        ::placeholder {
+            color: white;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            background-color: #ff4d4d;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #e60000;
+        }
+
+        label {
+            font-size: 16px;
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Login / Register</h2>
+        <form action="#" method="post">
+            <!-- User Name -->
+            <label for="username">User Name:</label>
+            <input type="text" id="username" name="username" placeholder="Enter your name" required />
+
+            <!-- User Email -->
+            <label for="email">Email ID:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+            <!-- User Profession -->
+            <label for="profession">Profession:</label>
+            <select name="profession" id="profession" required>
+                <option value="">Select your profession</option>
+                <option value="student">Student</option>
+                <option value="chef">Chef</option>
+                <option value="other">Other</option>
+            </select>
+
+            <!-- Submit button -->
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

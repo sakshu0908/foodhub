@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pay with UPI</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align:center;
+            background: linear-gradient(to right, #e0f7fa, #b2ebf2);
+            padding:50px;
+        }
+        .box{
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            display:inline-block;
+            box-shadow:0 4px 12px rgba(0,0,0,0.2);
+        }
+        h2{ color:#00796b; }
+        .qr{ margin:20px; display:inline-block; }
+        .btn{
+            padding:12px 25px;
+            border:none;
+            border-radius:25px;
+            color:white;
+            cursor:pointer;
+            margin-top:20px;
+            font-size:16px;
+            background:#43a047;
+        }
+        .btn:hover{ opacity:0.85; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Pay ₹ {{ order['total'] }} via UPI</h2>
+        <p>Scan any of the QR codes below with Google Pay or PhonePe</p>
+        <div class="qr">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?data=upi://pay?pa=yourgpayupi@upi&pn=MaharashtrachiChav&am={{ order['total'] }}" alt="Google Pay QR" width="200">
+            <p>Google Pay</p>
+        </div>
+        <div class="qr">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?data=upi://pay?pa=yourphonepeupi@upi&pn=MaharashtrachiChav&am={{ order['total'] }}" alt="PhonePe QR" width="200">
+            <p>PhonePe</p>
+        </div>
+        <br>
+        <a href="/"><button class="btn">Back to Home</button></a>
+    </div>
+</body>
+</html>
